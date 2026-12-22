@@ -8,4 +8,10 @@ Exercício de estado em React com formulário controlado, cálculo numérico e e
 
 Entre em `calculadora-imc/`, instale dependências com `npm install` e execute `npm run dev`. Demonstração educacional de programação, não destinada a orientação de saúde.
 
-Projeto de estudo. A execução não foi validada nesta revisão.
+Projeto de estudo.
+
+## Validação
+A aplicação principal valida valores finitos positivos de altura e peso e rejeita divisão por zero. No diretório calculadora-imc, rode npm ci, npm run test, npm run lint e npm run build. A fórmula é uma demonstração matemática de programação, sem diagnóstico ou recomendações de saúde.
+
+## Revisão local — 22/12/2026
+Aplicação React conectada ao componente de cálculo; instalação limpa, testes, lint, build e execução em navegador passaram.

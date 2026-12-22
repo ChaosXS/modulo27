@@ -1,121 +1,44 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { calcular } from './calcular.js'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [altura, setAltura] = useState('')
+  const [peso, setPeso] = useState('')
+  const [resultado, setResultado] = useState(null)
+  const [erro, setErro] = useState('')
+  const [referenciaAdulta, setReferenciaAdulta] = useState(false)
+
+  function enviar(e) {
+    e.preventDefault()
+    const calculo = calcular(altura, peso)
+    setResultado(calculo)
+    setErro(calculo ? '' : 'Informe uma altura e um peso maiores que zero.')
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <main style={{ padding: '20px', maxWidth: '400px', margin: 'auto' }}>
+      <h1>Calculadora de IMC</h1>
+      <p>Exercício de programação com a fórmula matemática do IMC. O resultado não é um diagnóstico de saúde.</p>
+      <form onSubmit={enviar} noValidate>
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+          <label htmlFor="altura">Altura (cm): </label>
+          <input id="altura" type="number" min="0.01" step="any" value={altura} onChange={e => setAltura(e.target.value)} required />
         </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div style={{ marginTop: '10px' }}>
+          <label htmlFor="peso">Peso (kg): </label>
+          <input id="peso" type="number" min="0.01" step="any" value={peso} onChange={e => setPeso(e.target.value)} required />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <label style={{ display: 'block', marginTop: '10px' }}>
+          <input type="checkbox" checked={referenciaAdulta} onChange={e => setReferenciaAdulta(e.target.checked)} />
+          Exibir referência técnica para adultos (18+)
+        </label>
+        <button type="submit" style={{ marginTop: '10px' }}>Calcular IMC</button>
+      </form>
+      <div role="status" aria-live="polite">
+        {erro && <p>{erro}</p>}
+        {resultado && <p>Seu IMC: <strong>{resultado.valor}</strong></p>}
+        {resultado && referenciaAdulta && <p>Classificação adulta: <strong>{resultado.faixaAdulta}</strong>. Não se aplica a crianças e adolescentes.</p>}
+      </div>
+    </main>
   )
 }
-
-export default App
